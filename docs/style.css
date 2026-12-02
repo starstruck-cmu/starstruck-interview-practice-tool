@@ -931,7 +931,6 @@ body.gated .arrows { display: none; }
 .tour-target { z-index: 40; border-radius: var(--radius); box-shadow: 0 0 0 3px var(--teal), 0 0 0 7px var(--teal-tint); }
 /* Only lift elements that aren't already positioned (the hint button and coach tab are) */
 .tour-target:not(.hint-btn):not(.coach-tab) { position: relative; }
-.ctrl-rec-tag { font-size: 12px; margin-top: -4px; }
 
 /* ---------- Experience page ---------- */
 /* Teal band at the top of the Experience page */
@@ -1087,7 +1086,6 @@ body.gated .arrows { display: none; }
 .center-col:has(.exp-hint:not([hidden])) .flip-face .q-text { font-size: 22px; }
 .center-col:has(.exp-hint:not([hidden])) .hint-btn { bottom: 10px; }
 .center-col:has(.exp-hint:not([hidden])) .exp-hint { padding: 8px 36px 8px 14px; font-size: 13.5px; line-height: 1.4; }
-.center-col:has(.exp-hint:not([hidden])) .ctrl-rec-tag { display: none; }
 .center-col:has(.exp-hint:not([hidden])) .ctrl-icon,
 .center-col:has(.exp-hint:not([hidden])) .rec-dot { width: 48px; height: 48px; }
 .rec-status:empty { display: none; }

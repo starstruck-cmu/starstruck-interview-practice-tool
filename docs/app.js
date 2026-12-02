@@ -650,7 +650,6 @@ function renderPractice() {
     stage === "review" ? "Record again" :
     stage === "mic" ? "Try again" : "Record";
   $("recBtn").setAttribute("aria-label", $("recLabel").textContent);
-  $("recRecommended").hidden = $("recLabel").textContent !== "Record";
   $("cameraToggle").disabled = busy;
   $("cameraToggle").setAttribute("aria-pressed", String(session.camera));
   $("cameraLabel").textContent = session.camera ? "Camera on" : "Camera off";
