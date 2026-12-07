@@ -1881,6 +1881,18 @@ function savePreferences() {
   closePreferences();
 }
 
+// Erase everything saved in this browser, except the access code so the user isn't locked out.
+$("eraseData").addEventListener("click", () => $("eraseModal").showModal());
+$("keepData").addEventListener("click", () => $("eraseModal").close());
+$("confirmErase").addEventListener("click", () => {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith("starstruck.") && key !== "starstruck.access")
+      .forEach((key) => localStorage.removeItem(key));
+  } catch (err) {}
+  location.reload();
+});
+
 function closePreferences() {
   if (lastView === "setup") renderSetup();
   show(lastView);
@@ -1987,13 +1999,13 @@ $("loadSubsBtn").addEventListener("click", async () => {
    START
    ===================================================== */
 
-// Testing password. This only keeps casual visitors out: anyone can read it in this file.
+// Access code from HAAPE. This only keeps casual visitors out: anyone can read it in this file.
 const TEST_PASSWORD = "cmu2026";
 
 $("gateForm").addEventListener("submit", (e) => {
   e.preventDefault();
   if ($("gatePassword").value.trim() !== TEST_PASSWORD) {
-    $("gateStatus").textContent = "That password isn't right. Please try again.";
+    $("gateStatus").textContent = "That access code isn't right. Please check it and try again.";
     return;
   }
   save("starstruck.access", true);

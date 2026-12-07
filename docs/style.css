@@ -1146,3 +1146,6 @@ body.gated .arrows { display: none; }
 
 /* Parts of the improved script that were added or changed */
 .changed { text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Erase all my data: a normal-width button, not full width */
+#eraseData { width: auto; align-self: flex-start; justify-self: start; }

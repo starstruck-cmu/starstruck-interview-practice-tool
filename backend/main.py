@@ -23,7 +23,7 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 
 # Admin password for the admin panel.
-ADMIN_PASSWORD = "1234"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "haape2026$")
 
 # Debug mode. Set DEBUG=1 to print Gemini responses in the terminal. Leave it off in production.
 DEBUG = os.environ.get("DEBUG") == "1"

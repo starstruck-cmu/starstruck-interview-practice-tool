@@ -59,14 +59,13 @@
       <div class="gate card">
         <h1>Welcome to STARstruck</h1>
         <div class="gate-note">
-          <p><strong>Thanks for testing!</strong> This is a testing environment.</p>
-          <p>Everything you add (your resume, answers, experience cards and saved sessions) is saved on your own computer, in this browser.</p>
-          <p>When you ask for feedback with the chat interview bot, your answers are sent to Google's Gemini AI, so please don't include private details like your address or phone number.</p>
+          <p>STARstruck is an interview practice tool from <strong>HAAPE</strong> (Helping Adults with Autism Perform and Excel). Enter the access code HAAPE gave you to get started.</p>
+          <p>You don't need an account. Everything you add (your resume, answers, experience cards and saved sessions) is saved only on this computer, inside this web browser. It isn't saved to an online account, and it stays here when you close the page.</p>
         </div>
         <form id="gateForm">
-          <label class="field-label" for="gatePassword">Password</label>
+          <label class="field-label" for="gatePassword">Access code</label>
           <div class="gate-row">
-            <input class="input input-compact" id="gatePassword" type="password" autocomplete="off">
+            <input class="input input-compact" id="gatePassword" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
             <button class="btn btn-primary" type="submit">Enter</button>
           </div>
           <p class="status error" id="gateStatus" role="status"></p>
@@ -519,6 +518,12 @@
           </div>
         </fieldset>
 
+        <fieldset class="panel">
+          <legend>Your saved data</legend>
+          <p>Erase everything STARstruck has saved in this browser. You'll lose your saved sessions and progress, your resume, and your experience cards. This can't be undone.</p>
+          <button class="btn btn-danger" id="eraseData" type="button">Erase all my data</button>
+        </fieldset>
+
         <p class="status" id="prefsStatus" role="status"></p>
       </div>
     </section>
@@ -566,6 +571,16 @@
     <div class="btn-row">
       <button class="btn btn-primary" id="keepEditing">Keep editing</button>
       <button class="btn" id="discardLeave">Discard and leave</button>
+    </div>
+  </dialog>
+
+  <!-- ===== ERASE ALL DATA ===== -->
+  <dialog class="modal" id="eraseModal">
+    <h2>Erase all your data?</h2>
+    <p>This deletes your saved sessions and progress, your resume, and your experience cards from this browser. You won't be able to get them back.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="keepData">Keep my data</button>
+      <button class="btn btn-danger" id="confirmErase">Erase everything</button>
     </div>
   </dialog>
 
