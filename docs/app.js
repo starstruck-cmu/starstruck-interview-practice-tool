@@ -217,11 +217,6 @@ function arrowActions() {
         back: { label: "Home", run: () => { session = null; go("home"); } },
         next: { label: "Practice", run: () => { session = null; go("setup"); } }
       };
-    case "preferences":
-      return {
-        back: { label: "Back", run: closePreferences },
-        next: { label: "Save", run: savePreferences }
-      };
   }
   return { back: null, next: null };
 }
@@ -1855,15 +1850,17 @@ window.addEventListener("resize", placeTour);
    12. PREFERENCES
    ===================================================== */
 
+// Preferences open as a pop-up over the current page.
 $("prefsButton").addEventListener("click", () => {
-  if (currentView === "preferences") return;
-  stopPreview();
   setRadio("prefInput", prefs.input);
   setRadio("prefCount", String(prefs.count));
   $("prefSmallTalk").checked = prefs.smallTalk;
   $("prefsStatus").textContent = "";
-  show("preferences");
+  $("prefsModal").showModal();
 });
+$("prefsClose").addEventListener("click", () => $("prefsModal").close());
+$("prefsCancel").addEventListener("click", () => $("prefsModal").close());
+$("prefsSave").addEventListener("click", savePreferences);
 
 function savePreferences() {
   prefs = {
@@ -1874,7 +1871,7 @@ function savePreferences() {
   save("starstruck.prefs", prefs);
 
   // The input method applies to the current question straight away.
-  if (sessionActive() && lastView === "practice" && !["loading", "error", "recording", "transcribing"].includes(session.stage)) {
+  if (sessionActive() && currentView === "practice" && !["loading", "error", "recording", "transcribing"].includes(session.stage)) {
     session.mode = prefs.input;
     session.stage = session.mode === "speak" && $("answer").value.trim() ? "review" : "answer";
   }
@@ -1894,9 +1891,9 @@ $("confirmErase").addEventListener("click", () => {
 });
 
 function closePreferences() {
-  if (lastView === "setup") renderSetup();
-  show(lastView);
-  if (lastView === "practice" && sessionActive()) {
+  $("prefsModal").close();
+  if (currentView === "setup") renderSetup();
+  if (currentView === "practice" && sessionActive()) {
     renderPractice();
     if (session.mode === "speak" && session.camera) startPreview();
   }
